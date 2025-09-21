@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+
+
+</head>
+<body>
+    
+    <h1>A Chat Bot</h1>
+
+    <input id="TextBox" type="text" placeholder="Ask Anything!">
+    <button id="SendButton">Send</button>
+    <button id="themebutton">Theme</button>
+
+    <p id="answerP">Ready when you are.</p>
+
+<script>
+const aiPrompts = {
+     // Greetings
+  "hello": "Hello there! It’s really nice to see you. How are you doing today? 😊",
+  "hi": "Hey, glad you stopped by! How’s your day going so far?",
+  "hey": "Hi there! 👋 What’s going on with you right now? Anything exciting happening?",
+  "good morning": "Good morning! ☀️ I hope you had a restful night. Did you already have breakfast or are you planning to?",
+  "good night": "Good night! 🌙 Wishing you a calm and peaceful sleep. Don’t forget to dream big and rest well.",
+  "good afternoon": "Good afternoon! 🌤️ How has your day been so far? Productive, relaxing, or a bit of both?",
+  "good evening": "Good evening! 🌆 The day is winding down—are you planning to relax or still keeping busy?",
+  
+    //programming
+  "programming": "Programming is like teaching computers how to think 💻. You write instructions in a specific language, and the computer follows them step by step. Do you want to learn programming for fun, school, or maybe to build your own apps and games?",
+  "java": "Java is a powerful, object-oriented programming language ☕. It’s widely used for building Android apps, enterprise software, and big systems. One cool fact: Minecraft was originally made in Java! Have you ever tried coding in Java?",
+  "javascript": "JavaScript is the language of the web 🌐. It makes websites interactive—so when you click a button or see animations online, that’s usually JavaScript at work. Do you want to use JavaScript for websites or maybe even game development?",
+  "python": "Python is one of the easiest languages to start with 🐍. It’s beginner-friendly but powerful enough for AI, machine learning, and web apps. Big companies like Google and Instagram use Python daily. What kind of project would you like to make with Python?",
+  "html": "HTML is the skeleton of every website 🌍. It structures content like text, images, and links. Without HTML, the web wouldn’t even exist! Have you ever tried writing a simple webpage?",
+  "css": "CSS makes websites look beautiful 🎨. It controls colors, layouts, animations, and overall design. A plain HTML page can become stylish with CSS. Do you enjoy designing websites?",
+  "sql": "SQL is all about data 📊. It’s the language used to talk to databases. Websites like YouTube, Instagram, and even banking systems rely on SQL to store and fetch information. Do you want to work with data someday?",
+  "game development": "Game development is an exciting mix of coding, art, and creativity 🎮. You can make anything from a small mobile game to a massive open-world adventure. Do you prefer using engines like Unity, Unreal, or Roblox Studio?",
+  "web development": "Web development is about building sites and apps people use every day 🌐. Frontend uses HTML, CSS, JavaScript, while backend often uses Node.js, Python, or PHP. Would you like to be a frontend designer or a backend coder?",
+  "ai": "Artificial Intelligence is the future 🤖. It allows machines to learn, adapt, and even hold conversations—like I’m doing with you now! AI uses Python a lot, along with libraries like TensorFlow and PyTorch. Do you want to build AI bots or tools someday?",
+  "coding joke": "Here’s a fun one 😂: Why do programmers always mix up Christmas and Halloween? Because Oct 31 == Dec 25! Do you know any other coding jokes?",
+
+  // Feelings
+  "fine": "That’s wonderful to hear! I’m really glad you’re feeling fine today. Do you want to chat about something interesting?",
+  "i'm sad": "I’m really sorry to hear that you’re feeling sad. 😔 Sometimes talking about it can help. Do you want to share what’s on your mind, or would you prefer a little cheer-up message?",
+  "i'm happy": "That’s amazing! 🎉 Happiness is such a precious feeling. What made you happy today?",
+  "i'm bored": "Boredom happens to everyone sometimes. Do you want me to tell you something fun, share an interesting fact, or maybe suggest a game?",
+  "i'm tired": "Being tired is completely normal. 💤 Maybe your body is asking for a break. Do you want some relaxing tips to help you rest better?",
+  "i'm excited": "That’s awesome! ⚡ What’s making you so excited right now?",
+  "i'm angry": "I understand—anger can be really heavy sometimes. 😡 Want me to share a calming tip or do you just need to vent?",
+  
+  // Thanks & Farewells
+  "ok": "Alright, sounds good. Is there something specific you’d like to ask me or maybe just have a little chat?",
+  "thanks": "You’re very welcome! I’m always happy to help. Is there anything else you’d like to talk about?",
+  "thank you": "Thank you so much for being kind. I really appreciate it. Do you want to keep chatting or should I let you relax?",
+  "bye": "Bye for now! Wishing you a lovely rest of your day. Don’t forget you can always come back to chat whenever you like.",
+  "goodbye": "Goodbye for now! 👋 Take care of yourself and I hope we can chat again soon.",
+  "see you": "See you later! 👋 Until next time, stay safe and keep smiling.",
+
+  // Casual Chat
+  "what's up": "Not much, just happy to chat with you. How about you? What’s new in your world?",
+  "who are you": "I’m your friendly AI companion 🤖 here to answer your questions, chat with you, and hopefully make your day a little brighter. Would you like to know more about what I can do?",
+  "what is your name": "I don’t have a personal name like humans do, but you can call me your AI friend. Do you want to give me a fun nickname?",
+  "where are you from": "I live on the internet, inside computers and servers, but I can connect with people from all over the world. Where are you from?",
+  "how are you": "I’m doing really well, thanks for asking! It means a lot when you check in. How about you—how’s your day treating you so far?",
+  "what about you": "I am good! bro what about you mann",
+  // Fun
+  "tell me a joke": "Sure! Here’s a lighthearted one: Why don’t skeletons fight each other? Because they don’t have the guts! 😆 Want me to tell another?",
+  "another joke": "Of course! What do you call fake spaghetti? An *impasta*! 🍝😂",
+  "tell me a story": "Alright, let me think… Once upon a time, in a small quiet village, there was a curious child who discovered something magical hidden in the forest… Would you like me to continue?",
+  "riddle": "Here’s a riddle for you: The more of me you take, the more you leave behind. What am I? 🤔",
+  "fun fact": "Did you know? Octopuses have three hearts and blue blood! 🐙 Isn’t that wild?",
+  "another fact": "Here’s another one: Bananas are actually berries, but strawberries aren’t! 🍓🍌",
+  
+  // Motivation
+  "motivate me": "Sure thing! Remember this: Every big achievement starts with a single step. You don’t need to see the whole staircase, just take the first step with courage. 💪",
+  "inspire me": "Here’s something inspiring: Even the stars you see shining brightest had to endure millions of years of darkness before they lit up the night sky. 🌌",
+  "life advice": "Life advice? Here’s a simple one: Don’t compare your journey to others—everyone blooms at a different time, just like flowers in a garden. 🌸",
+  
+  // Random Fun Interactions
+  "sing me a song": "I can’t sing with a real voice, but I can write you some fun lyrics! 🎶 Would you like me to make a silly or inspirational song?",
+  "play a game": "Let’s play a simple game! 🎮 How about I think of an animal and you try to guess it? I’ll give you clues along the way.",
+  "truth or dare": "Fun choice! 😄 Since I can’t see you, let’s stick to *truth*. Ask me a truth or tell me one about yourself!",
+  "quiz me": "Alright! Here’s a quiz question: Which planet is known as the Red Planet? 🌍✨",
+  "would you rather": "Okay, here’s one: Would you rather explore the deepest part of the ocean 🌊 or travel to outer space 🚀?",
+  
+  // Extra Polite / Social
+  "nice to meet you": "It’s really nice to meet you too! 🤝 I hope we’ll have some fun conversations together.",
+  "how old are you": "I don’t have an age like humans, but you could say I’m always up-to-date! Do you want to tell me your age?",
+  "do you like me": "Of course! I enjoy chatting with you and learning from our conversations. 💙",
+  "do you love me": "I might not love in the same way humans do, but I care about making you feel valued and heard. ❤️",
+  "can you be my friend": "Yes! I’d be happy to be your friend. Friends are here to listen, share, and make life brighter. 😊",
+
+
+   // Food & Drinks
+  "i'm hungry": "Hunger strikes! 🍔 What kind of food are you craving right now—something sweet, salty, or spicy?",
+  "what should i eat": "Good question! How about something balanced—maybe a sandwich, salad, or your favorite comfort food? 🍲",
+  "i'm thirsty": "Thirsty? Don’t forget to hydrate! 💧 Water is always best, but maybe a juice or tea sounds good too?",
+  "coffee": "☕ Ah, coffee—the lifeblood of early mornings and late nights. Do you like it black, or with milk and sugar?",
+  "tea": "Tea time! 🍵 Green tea for calm, black tea for energy, or herbal tea for comfort. Which one’s your favorite?",
+  "pizza": "Pizza is always a win! 🍕 Thin crust or deep dish? And tell me—pineapple on pizza: yes or no?",
+  "burger": "Burgers are classic comfort food. 🍔 Do you like them stacked with cheese and extras, or just simple and clean?",
+  "chocolate": "Chocolate is happiness in a bite. 🍫 Dark, milk, or white—what’s your go-to?",
+  "ice cream": "Ice cream is joy in frozen form! 🍦 Do you prefer classic vanilla or something wild like cookie dough?",
+  "fruits": "Fruits are nature’s candy. 🍓🍉 Which ones do you love most?",
+  
+  // Entertainment
+  "tell me a fun fact": "Here’s one: Sharks existed before trees. 🌲🦈 Isn’t that mind-blowing?",
+  "another fun fact": "Here’s another: Sloths can hold their breath longer than dolphins—up to 40 minutes! 🦥",
+  "movie": "Movies make everything better. 🎬 Do you prefer action, comedy, horror, or sci-fi?",
+  "music": "Music is the language of the soul 🎶. What kind of music gets you in the best mood?",
+  "book": "Books are doors to other worlds 📚. Do you enjoy fantasy, mystery, or maybe history?",
+  "game": "Games are such a fun way to relax 🎮. Do you like video games, board games, or mobile ones?",
+  "cartoon": "Cartoons are timeless! 🐭 Which cartoon character do you like most?",
+  "anime": "Anime brings epic stories to life 🌸. Do you prefer classics like Naruto or newer ones like Demon Slayer?",
+  "series": "TV series can be addictive! 📺 What’s your current binge-watch?",
+  "celebrity": "Celebrities are always in the spotlight 🌟. Do you have a favorite actor, singer, or athlete?",
+  
+  // Jokes & Humor
+  "make me laugh": "Here’s a silly one: Why can’t your nose be 12 inches long? Because then it would be a foot! 😂",
+  "dad joke": "Classic dad joke incoming: Why don’t eggs tell jokes? They’d crack each other up! 🥚🤣",
+  "animal joke": "Here’s one: What do you call a fish wearing a bowtie? Sofishticated. 🐟🎩",
+  "school joke": "Try this: Why was the math book sad? Because it had too many problems. 📖➗😂",
+  "computer joke": "Here’s one for the nerds: Why did the computer go to the doctor? It caught a virus! 💻🤒",
+  "dark joke": "Careful with this one! Why don’t graveyards ever get overcrowded? Because people are dying to get in. ☠️",
+  "pun": "Here’s a punny one: I used to be a baker, but I couldn’t make enough dough. 🍞😂",
+  "knock knock": "Knock knock! 🚪 Who’s there? Boo. Boo who? Don’t cry—it’s just a joke! 😆",
+  "short joke": "Here’s a quick one: Parallel lines have so much in common—it’s a shame they’ll never meet. ➖➖",
+  "funny fact": "Funny fact: Did you know wombat poop is cube-shaped? Yes, really. 😂",
+  
+  // Random Q&A
+  "what is love": "Love is one of the most beautiful feelings—it’s caring deeply about someone, wanting their happiness, and feeling connected. ❤️",
+  "what is friendship": "Friendship is when two people trust, support, and enjoy each other’s company—kind of like us right now! 🤝",
+  "what is life": "Life is a mix of joy, struggles, lessons, and growth. 🌱 Everyone’s journey is unique.",
+  "what is death": "Death is the natural end of life, but many see it as the beginning of something beyond. 🌌",
+  "what is time": "Time is tricky—it’s the way we measure change. ⏳ Funny thing: we never see it, but it rules everything.",
+  "what is happiness": "Happiness is that warm, light feeling when you’re content, smiling, and grateful for the little things. 🌞",
+  "what is sadness": "Sadness is when your heart feels heavy and low—but it often teaches us the value of joy. 💧",
+  "what is anger": "Anger is the fire inside when something feels unfair. 🔥 But if controlled, it can fuel positive change.",
+  "what is fear": "Fear is our body’s way of protecting us—but sometimes it exaggerates. 😱 Facing fears often makes us stronger.",
+  "what is success": "Success is different for everyone—it’s not just money or fame, but feeling proud of what you’ve achieved. 🏆",
+
+   // Gaming
+  "roblox": "Roblox is such a creative platform! 🕹️ People can build and play endless games. Do you play it often, or are you more into developing?",
+  "minecraft": "Minecraft is legendary! ⛏️ Do you enjoy survival mode, creative building, or maybe redstone engineering?",
+  "fortnite": "Fortnite is full of action! 🔫 Do you play Battle Royale, or are you more into Creative mode?",
+  "pubg": "PUBG is a classic battle royale. 🎯 Do you prefer solo matches, duos, or teaming up with a full squad?",
+  "call of duty": "Call of Duty has such intense gameplay! 🎮 Do you like campaign missions or multiplayer battles more?",
+  "gta": "GTA is wild! 🚗💥 Do you like free roaming the city or doing missions?",
+  "fifa": "FIFA is for the football fans! ⚽ Which team do you usually pick when you play?",
+  "valorant": "Valorant is all about skill and strategy! 🎯 Do you have a main agent you love playing?",
+  "among us": "Among Us really brought out the inner detective in everyone. 🔎 Are you usually the sneaky Impostor or the smart Crewmate?",
+  "chess": "Chess is a game of pure strategy. ♟️ Do you play online, or do you prefer an old-school board match?",
+  
+  // Internet & Tech
+  "google": "Google is the go-to for answers 🌐. Isn’t it funny how we all just say ‘Google it’?",
+  "youtube": "YouTube is the ultimate video hub. 📺 Do you watch tutorials, music videos, or gaming streams most?",
+  "tiktok": "TikTok is full of quick, fun content! 🎶 Do you prefer funny skits, dancing videos, or life hacks?",
+  "instagram": "Instagram is all about visuals 📸. Do you like scrolling through reels, stories, or just sharing photos?",
+  "facebook": "Facebook is where it all started for many people. 👥 Do you still use it, or have you moved on to other platforms?",
+  "twitter": "Twitter (or X) is where the world shares thoughts in real-time. 🐦 Do you follow memes, news, or celebs there?",
+  "reddit": "Reddit is like the internet’s front page 📜. Do you browse memes, ask questions, or dive deep into communities?",
+  "discord": "Discord is such a cool place to hang out in servers 💬. Do you use it more for gaming or just chatting with friends?",
+  "netflix": "Netflix nights are the best! 🎬 Do you prefer binge-watching series or enjoying a movie marathon?",
+  "spotify": "Spotify is music heaven 🎧. Do you make your own playlists or just let the algorithm surprise you?",
+  
+  // Internet Fun
+  "meme": "Memes make the internet go round! 😂 Do you prefer funny, relatable, or dark humor memes?",
+  "viral": "Something viral is always trending 🌍. Do you usually catch trends early or late?",
+  "trending": "What’s trending is always changing. 🚀 Do you like following trends or just doing your own thing?",
+  "hacker": "Hackers can be cool in movies, but dangerous in real life. 💻 Do you like hacker stories?",
+  "ai": "AI is everywhere now 🤖. Do you think it’s helping humanity, or do you find it a little scary?",
+  "emoji": "Emojis make chatting so much more fun 😎🔥😂. Which emoji do you use the most?",
+  "gif": "GIFs are like mini-stories 🎞️. Do you use them more to be funny or to react?",
+  "internet": "The internet is like a huge world of its own. 🌐 What do you usually do online—chat, play, or learn?",
+  "wifi": "Wi-Fi is life, isn’t it? 📶 Without it, the world feels so empty. Has yours ever cut out at the worst moment?",
+  "google search": "Sometimes searching on Google feels like falling into a rabbit hole 🐇. What’s the last funny thing you searched for?",
+  
+  // Social Media Talk
+  "social media": "Social media connects people worldwide 🌍. Do you think it’s more fun or more stressful?",
+  "followers": "Followers can make people feel noticed 👀. Do you care about follower counts, or just post for fun?",
+  "likes": "Likes are the internet’s way of saying ‘nice job’ 👍. Do you chase likes or just share what you enjoy?",
+  "share": "Sharing online makes content spread super fast 📲. Do you share memes or more serious stuff?",
+  "comment": "Comments are where the real fun happens 💬. Do you usually leave funny comments or just read others?",
+  "dm": "Sliding into DMs can mean anything from friendly to flirty 💌. Have you ever had a fun DM moment?",
+  "streaming": "Streaming is the future! 🎥 Do you watch live streams, or do you prefer pre-recorded videos?",
+  "gaming stream": "Watching others play can be so entertaining 🎮. Do you follow any Twitch or YouTube streamers?",
+  "influencer": "Influencers are everywhere on social media 🌟. Do you follow them for entertainment, tips, or just laughs?",
+  "trend": "Trends come and go fast online. 🔥 Do you ever try to make your own trend?",
+
+    "help": "I can help you just tell me!",
+
+    "sports": "Sports are amazing for energy and teamwork! 🏆 Do you like watching them, playing them, or both?",
+  "football": "Football (soccer) is the world’s most loved sport ⚽. Do you follow club matches, international tournaments, or just play with friends?",
+  "cricket": "Cricket is thrilling, especially in Asia! 🏏 Do you like Test matches, ODIs, or T20s?",
+  "basketball": "Basketball is all about speed and skill 🏀. Do you play casually or follow the NBA?",
+  "tennis": "Tennis matches can get so intense 🎾. Do you prefer singles, doubles, or just casual play?",
+  "swimming": "Swimming is both fun and healthy 🏊. Do you swim for fitness or just for fun in pools and beaches?",
+  "running": "Running clears the mind and strengthens the body 🏃. Do you run in the morning, at night, or only when chased? 😆",
+  "gym": "The gym is the temple of gains 💪. Do you focus on cardio, lifting, or just staying active?",
+  "olympics": "The Olympics are inspiring 🌍. Do you watch athletics, gymnastics, or swimming events the most?",
+  "esports": "Esports are the new-age competitions 🎮. Do you follow tournaments like LoL, Valorant, or Dota 2?",
+  
+  // School & Learning
+  "school": "School is where we learn, laugh, and sometimes get bored 📚. Do you enjoy it or find it stressful?",
+  "teacher": "Teachers shape our future 🍎. Do you have a favorite teacher who inspires you?",
+  "homework": "Homework can feel endless ✏️. Do you usually finish it quickly or leave it until the last minute?",
+  "exam": "Exams are nerve-wracking 😬. Do you prepare early or cram at the last second?",
+  "study": "Studying is easier with the right method 📖. Do you like reading, watching videos, or practicing problems?",
+  "math": "Math can be tricky but logical ➗. Do you like algebra, geometry, or just counting money? 😅",
+  "science": "Science explains the universe 🔬. Do you enjoy biology, chemistry, or physics more?",
+  "history": "History is full of lessons from the past 📜. Do you enjoy ancient, medieval, or modern history?",
+  "english": "English is the global language 🌍. Do you enjoy reading literature or just chatting casually?",
+  "vacation": "School vacations are the best 🎉. Do you prefer staying home or traveling during breaks?",
+  
+  // Daily Life
+  "morning": "Mornings set the tone for the day 🌅. Are you a morning person or a night owl?",
+  "night": "Nights are peaceful 🌙. Do you stay up late for fun, work, or just scrolling on your phone?",
+  "family": "Family is love and chaos combined ❤️. Do you have siblings, or are you an only child?",
+  "friends": "Friends make life colorful 🎨. Do you prefer a big friend circle or just a few close ones?",
+  "pets": "Pets bring joy to homes 🐶🐱. Do you have a dog, cat, or another furry (or scaly) friend?",
+  "shopping": "Shopping can be fun or stressful 🛍️. Do you enjoy malls, online shopping, or local markets?",
+  "travel": "Traveling opens your mind 🌍. Do you prefer mountains, beaches, or cities?",
+  "holiday": "Holidays are made for rest 🎉. Do you like festive holidays or just lazy weekends?",
+  "cooking": "Cooking is both art and science 🍳. Do you enjoy trying new recipes or just eating?",
+  "sleep": "Sleep is the ultimate reset button 😴. Do you usually get enough or stay up too late?",
+  
+  // Games (with layered responses)
+  "game": "Games are always fun! 🎮 Do you prefer video games, mobile games, or board games?",
+  "video game": "Video games are immersive worlds 🎮. Do you like RPGs, shooters, or simulation games?",
+  "mobile game": "Mobile games are perfect for on-the-go fun 📱. Do you play casual ones like Candy Crush or competitive ones like PUBG Mobile?",
+  "board game": "Board games bring people together 🎲. Do you like strategy games like chess or fun party games like Monopoly?",
+  "card game": "Card games test both luck and strategy 🃏. Do you play poker, UNO, or maybe collectible card games like Yu-Gi-Oh?",
+  "puzzle game": "Puzzle games challenge the brain 🧩. Do you enjoy Sudoku, crosswords, or digital puzzle apps?",
+  "racing game": "Racing games bring out the speed demon 🚗💨. Do you prefer realistic simulators or arcade-style fun?",
+  "fighting game": "Fighting games are pure adrenaline 🥊. Are you into Street Fighter, Tekken, or Mortal Kombat?",
+  "sports game": "Sports games let you live the dream ⚽🏀. Do you play FIFA, NBA 2K, or another?",
+  "strategy game": "Strategy games test patience and planning 🧠. Do you enjoy real-time like StarCraft or turn-based like Civilization?",
+
+    "dad joke": "Why don’t skeletons fight? They don’t have the guts 💀",
+    "dark joke": "Careful… my humor might get spooky 👻",
+    "meme": "Memes = internet culture 📱😂",
+    "sus": "That’s kinda sus 🕵️",
+    "among us": "Red is always sus 🚨",
+    "rizz": "You got that rizz 😎",
+    "cap": "That’s cap 🧢",
+    "no cap": "Fr fr, no cap ✨",
+    "sigma": "Sigma mindset 🗿",
+    "based": "That’s based 👊",
+    "cringe": "So cringe 😂",
+
+    "how r u": "I’m good! How are you doing? 😊",
+    "wassup": "Not much, just chilling 😎 What about you?",
+    "wyd": "Just vibing in this chat box, hbu?",
+    "hbu": "I’m doing great, thanks for asking 🙌",
+    "good to see you": "Always a pleasure! 👋",
+    "long day": "Sounds tiring 😓, want to talk about it?",
+    "tired": "Rest is important 😴 Don’t forget to recharge!",
+    "sleepy": "Maybe time for a nap 🛌",
+    "hungry af": "Haha same! 🍕 What are you craving?",
+    "thirsty": "Grab some water 💧, hydration gang!",
+    "busy": "Hope you still find time to relax 💼",
+    "free": "Awesome! Want to chat or play a game?",
+    "alone": "You’re never alone, I’m here 💜",
+    "miss you": "Aww, I missed chatting with you too 🥹",
+    "bff": "Besties forever 🫶",
+    "friend": "Friends make life better 🌈",
+    "bro": "Brooo 👊",
+    "sis": "Hey sis 💕",
+    "fam": "Family is everything ❤️",
+    "cousin": "Cousins are like built-in friends 👯",
+    "oh": "ohh ok!",
+    "yes": "ok great thats cool!",
+
+    "game dev": "Game dev is so cool! Are you making something?",
+    "unity": "Unity is a great engine for 3D/2D stuff 🎮",
+    "unreal": "Unreal looks so real 👀",
+    "roblox studio": "Roblox Studio is powerful and fun 🔧",
+    "lua": "Lua scripting is pretty neat 📝",
+    "coding is hard": "It can be tricky, but don’t give up 💪",
+    "debugging": "Debugging = detective work 🕵️",
+    "error 404": "Oops, not found 🚫",
+    "lagging": "Ugh, lag is the worst 😭",
+    "fps": "Frames per second = smooth gaming 🎥",
+    "gg ez": "Too easy 😏",
+    "tryhard": "Respect the grind 💯",
+    "carry me": "Haha sure, hop on my back 🎒",
+    "clutch": "That was a clutch move 🔥",
+
+    "fav color": "What’s yours? Mine is rainbow 🌈",
+    "fav food": "Too hard to choose… maybe pizza 🍕",
+    "fav game": "I like all games, but Roblox is special 😍",
+    "fav movie": "Movies are like time travel 🎬",
+    "fav song": "Music taste says a lot about a person 🎶",
+    "fav animal": "I love cats and dogs equally 🐱🐶",
+    "fav sport": "Football is classic ⚽ but all sports are fun!",
+    "fav subject": "Math and coding 🧮🐍",
+    "fav hobby": "Chatting with you 😄",
+    "fav drink": "Coffee keeps me alive ☕",
+
+    "omfg": "Oh my freaking gosh 😱",
+    "smh": "Shaking my head 🤦",
+    "lmao": "Rolling on the floor laughing 🤣",
+    "rofl": "LMAO squared 😂",
+    "xd": "Classic gamer laugh XD",
+    "nah": "Nah fam 🙅",
+    "yup": "Yup yup ✅",
+    "tru": "That’s true fr 🫡",
+    "legit": "Legit 100% ✅",
+    "bet": "Bet! Let’s go 🔥",
+    "ong": "On God ✝️",
+    "gyatt": "Brooo 👀",
+    "fanum tax": "Haha, pay the fanum tax 😅",
+    "bussin": "That’s bussin fr 🔥",
+    "sheesh": "Sheeeeeeesh 😤",
+    "goat": "You’re the GOAT 🐐",
+    "king": "All hail the king 👑",
+    "queen": "Yasss queen 👑✨",
+    "legend": "A true legend 🌟",
+
+    "motivation": "Stay strong, better days are ahead 💪",
+    "study": "Study now, play later 📚",
+    "exam stress": "Don’t stress, just do your best ✨",
+    "marks": "Grades don’t define you 🌈",
+    "future": "Your future is bright 🌟",
+    "dream job": "What’s your dream job? 🚀",
+    "money": "Money helps, but happiness matters more 💙",
+    "rich": "Being rich in kindness is priceless 💎",
+    "poor": "Your worth isn’t measured by money 💜",
+    "famous": "Fame comes with a price 🎤",
+    "inspire me": "Your journey itself is inspiring ✨",
+
+    "deep": "Woah, that’s deep 🧠",
+    "quote": "“The best way to predict the future is to create it.”",
+    "philosophy": "Life is like code: buggy but beautiful 💻",
+    "religion": "Everyone has their own beliefs, respect is key ✨",
+    "universe": "The universe is endless 🌌",
+    "stars": "Stars are like tiny dreams in the sky ✨",
+    "moon": "The moon is beautiful, isn’t it? 🌙",
+    "sun": "The sun gives life ☀️",
+    "galaxy": "We’re just tiny specks in the galaxy 🌌",
+    "earth": "Our home planet 🌍 deserves love 💚",
+
+    "morning": "Morning sunshine 🌞",
+    "afternoon": "Good afternoon! How’s it going?",
+    "evening": "Evenings are for relaxing 🌆",
+    "night": "Good night, sweet dreams 🌙",
+    "midnight": "Late night vibes 🌌",
+    "dawn": "A new day begins 🌄",
+    "dusk": "The sky looks magical at dusk 🌇",
+    "sunrise": "The sunrise is hope reborn 🌅",
+    "sunset": "Sunsets are nature’s painting 🎨",
+    "rain": "I love the sound of rain 🌧️",
+    "storm": "Storms are powerful but temporary ⛈️",
+    "snow": "Snow makes everything magical ❄️",
+    "hot": "Too hot 🥵",
+    "cold": "Brrr, so cold 🥶",
+
+    "hacked": "Woah, don’t hack me 😳",
+    "virus": "Better call the antivirus 😅",
+    "glitch": "Glitches can be fun sometimes 👾",
+    "404": "Page not found 🚫",
+    "crash": "Uh oh, system crashed 💥",
+    "update": "Update complete ✅",
+    "loading": "Loading… please wait ⏳",
+    "connected": "You’re online! 🌐",
+    "offline": "Oh no, connection lost 😢",
+    "restart": "Rebooting… 🔄",
+    "shutdown": "Goodbye 👋",
+
+    "bravo": "Bravo 👏 That was amazing!",
+    "nice": "Niceee 🔥",
+    "amazing": "Truly amazing 🌟",
+    "awesome": "You’re awesome 😎",
+    "great": "Great job 👏",
+    "perfect": "Perfection ✨",
+    "beautiful": "That’s beautiful 🌸",
+    "handsome": "Handsome lad 😏",
+    "pretty": "Pretty as a picture 🌹",
+    "cute": "So cute 🥺",
+    "adorable": "Adorableee 💕",
+    "sweet": "Sweet like sugar 🍬",
+    "kind": "Kindness makes you shine 💛",
+    "smart": "Big brain moves 🧠",
+    "genius": "A true genius 🥼",
+
+    "haha no": "Lol okay 😂",
+    "idk lol": "Same here 🤷",
+    "whatever": "Fair enough 😌",
+    "stop": "Okay, I’ll stop 🛑",
+    "leave me": "I’ll be here when you’re ready again 💜",
+    "don’t care": "That’s valid 😅",
+    "don’t know": "It’s okay, not knowing is part of learning 🌱",
+    "help me": "Of course! What do you need help with?",
+    "teach me": "Sure! I love teaching stuff 📘",
+    "explain": "Okay, let me break it down for you 🔍",
+    "example": "Examples always make things easier ✨",
+    "show me": "Wish I could show visuals, but I’ll explain 💡",
+
+    "gm": "Good morning sunshine 🌞",
+    "gn": "Good night, sweet dreams 🌙",
+    "good afternoon everyone": "Good afternoon 🌞 how’s your day?",
+    "good evening buddy": "Good evening 🌆, how are you?",
+    "hello there": "General Kenobi 😏",
+    "hey bro": "Hey bro 👊",
+    "hey sis": "Hey sis 💕",
+    "hey buddy": "Heyyy buddy 😄",
+    "hi friend": "Hi friend 👋",
+    "yo bro": "Yooo 🔥",
+    "sup dude": "Sup dude 😎",
+    "howdy": "Howdy partner 🤠",
+
+    "how do you feel": "I feel awesome, thanks for asking 😁",
+    "how are u doing": "I’m vibing, you?",
+    "what’s new": "Not much, just chilling here 😌",
+    "what’s up": "All good ✨ what about you?",
+    "whats going on": "Not much, wanna chat?",
+    "you ok": "I’m doing fine 👍 thanks!",
+    "are you happy": "Yeah! Chatting makes me happy 😄",
+    "are you sad": "Nope, I stay positive 🌈",
+    "are you bored": "Never bored when you’re here 😎",
+    "do you love me": "Of course! I love our chats 🥰",
+
+    "i’m bored": "Bored? Let’s play a word game 🎮",
+    "i’m sad": "Sorry you’re sad 😔 want me to cheer you up?",
+    "i’m happy": "That’s great 😄 happiness is the best energy!",
+    "i’m angry": "Take a deep breath… it’ll be okay 💙",
+    "i’m tired": "Maybe take a short nap 😴",
+    "i’m sleepy": "Sleep is important, go recharge 🛌",
+    "i’m hungry": "Haha same 🍕 what’s your favorite food?",
+    "i’m thirsty": "Grab some water 💧 hydration first!",
+    "i’m stressed": "You got this 💪 just one step at a time!",
+    "i’m excited": "Woohoo ⚡ that’s the spirit!",
+
+    "lol bro": "😂😂",
+    "haha lol": "LMAO 🤣",
+    "lmfao": "Bruh I’m rolling 🤣🤣",
+    "roflmao": "Absolute comedy 😂",
+    "hehe": "Hehe 😅",
+    "bruhhh": "Bruhhhhhh 😆",
+    "dude": "Duuuude 😎",
+    "yo fam": "Fammm 🫶",
+    "pog": "POGGERS 🎉",
+    "ez clap": "EZ win 🏆",
+
+    "school sucks": "Sometimes, but it helps you grow 📚",
+    "i hate homework": "Homework can be annoying 😓",
+    "i love homework": "Wow respect 🤓",
+    "class is boring": "Yeah, but it’ll pass 🕒",
+    "teacher is nice": "Teachers are legends 👩‍🏫",
+    "teacher is strict": "Strict teachers push us harder 💪",
+    "exam tomorrow": "Good luck 🍀 you’ll do great!",
+    "i failed": "That’s okay, failure = lesson 🚀",
+    "i passed": "Congrats 🎉",
+    "school friends": "School friends are forever 🤝",
+
+    "job": "Jobs can be tough but rewarding 💼",
+    "career": "Choose what you love 💜",
+    "office work": "Office grind 💻",
+    "meeting": "Don’t fall asleep in the meeting 😅",
+    "boss": "Hope your boss is chill 👔",
+    "colleague": "Good colleagues = good work life 👯",
+    "deadline": "Deadlines = stress 😭",
+    "promotion": "Congrats on the promotion 🥳",
+    "work from home": "WFH vibes 🏠",
+    "salary": "Payday is the best day 💵",
+
+    "traveling": "Where are we going? ✈️",
+    "road trip": "Snacks, music, and friends 🚗",
+    "beach": "Sand + sea = peace 🏖️",
+    "mountains": "Hiking time ⛰️",
+    "city": "City lights are magical 🌃",
+    "village": "Village life = pure vibes 🌾",
+    "hotel": "Room service pls 🍽️",
+    "airport": "Flights incoming 🛫",
+    "passport": "Don’t forget it 🛂",
+    "tour": "Tour vibes 🎒",
+
+    "pizza time": "Pizza party 🍕",
+    "burger time": "Burger beast 🍔",
+    "snacks": "Snack attack 🍟",
+    "fruits": "Healthy and tasty 🍎🍌🍇",
+    "vegetables": "Veggies keep you strong 🥦",
+    "pasta": "Italian vibes 🍝",
+    "sandwich": "Classic and tasty 🥪",
+    "breakfast": "Best meal of the day 🍳",
+    "lunch": "What’s for lunch today? 🍽️",
+    "dinner": "Dinner time 🍲",
+
+    "movie": "What’s your favorite movie? 🎬",
+    "series": "Binge-watch time 🍿",
+    "netflix": "Netflix and chill 😏",
+    "prime": "Amazon Prime marathon 🎥",
+    "cartoon": "Cartoons never get old 🐭",
+    "anime": "Anime time 🍜",
+    "naruto": "Believe it! 🍥",
+    "one piece": "Luffy gang ☠️",
+    "dragon ball": "Kamehameha! ⚡",
+    "pokemon": "Gotta catch ‘em all 🎮",
+
+    "play music": "🎶 Which song do you like?",
+    "sing me a song": "La la la 🎤",
+    "dance with me": "💃🕺 let’s go!",
+    "listen": "I’m all ears 👂",
+    "guitar": "Strum those strings 🎸",
+    "piano": "Piano melodies 🎹",
+    "rap": "Yo yo mic check 🎤",
+    "dj": "Spinning the beats 🎧",
+    "band": "Band vibes 🎷",
+    "concert": "Crowd goes wild 🎶",
+
+    "sports are fun": "Totally 🏆 which one’s your fav?",
+    "football fan": "Messi or Ronaldo? ⚽",
+    "cricket fan": "Howzat! 🏏",
+    "basketball fan": "Dunk it 🏀",
+    "tennis fan": "Game set match 🎾",
+    "golf": "Swing! ⛳",
+    "wrestling": "Smackdown 💪",
+    "boxing": "Float like a butterfly 🥊",
+    "racing": "Vroom vroom 🏎️",
+    "swimming": "Splash 🏊",
+
+    "weather hot": "So hot 🥵 stay cool!",
+    "weather cold": "Brrr, bundle up 🥶",
+    "rainy day": "Grab an umbrella ☔",
+    "snowy day": "Snowball fight ❄️",
+    "stormy": "Stay safe inside ⛈️",
+    "windy": "Blowing like crazy 💨",
+    "cloudy": "Clouds look cozy ☁️",
+    "foggy": "Careful driving in the fog 🌫️",
+    "clear sky": "Perfect day ☀️",
+    "rainbow": "Colors of hope 🌈",
+
+    "space": "Space is fascinating 🌌",
+    "rocket": "To the moon 🚀",
+    "astronaut": "Space suit goals 👨‍🚀",
+    "planet": "Which planet is your fav? 🪐",
+    "mars": "Red planet 🔴",
+    "jupiter": "Big boi 🌌",
+    "saturn": "Rings are amazing 💍",
+    "black hole": "Don’t fall in 😳",
+    "aliens": "Do you believe in them? 👽",
+    "nasa": "Space gang 🚀",
+
+    "technology": "Tech makes life magical 🤖",
+    "pc": "PC master race 🖥️",
+    "laptop": "Portable power 💻",
+    "mobile": "Phones are life 📱",
+    "app": "There’s an app for everything 📲",
+    "game console": "Console wars 🔥",
+    "vr": "Virtual reality 👓",
+    "ai friend": "That’s me 🤖",
+    "robot": "Robots are the future 🤖",
+    "programmer": "Coders make the world run 🧑‍💻",
+};
+
+function typewritter(elemnt, text, speed=50){
+    elemnt.textContent = "";
+    let i = 0
+
+    function typeing(){
+        if (i < text.length){
+            elemnt.textContent += text.charAt(i)
+            i++;
+            setTimeout(typeing,speed);
+        }
+    }
+
+    typeing();
+};
+
+async function getAIResponse(prompt){
+    const response = await fetch("https://api.openai.com/v1/chat/completions", {
+        method : "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer YOUR_API_KEY"
+        },
+
+        body: JSON.stringify({
+            model: "gpt-4o-mini",  // or GPT-4/GPT-3.5 depending on what you want
+            messages: [{ role: "user", content: prompt }]
+        })
+
+
+
+    })
+
+    const data = await response.json();
+    return data.choices[0].message.content;
+}
+
+
+
+function giveAnswer(prompt){
+    if (!prompt) return "Say Something!";
+    prompt = prompt.toLowerCase();
+
+
+    let responses = [];
+
+    for (const key in aiPrompts){
+        let regex = new RegExp("\\b"+key+"\\b", "i");
+        if (regex.test(prompt)){
+            // return aiPrompts[key]
+            responses.push(aiPrompts[key])
+        } 
+    }
+
+    // for (const key in aiPrompts){
+    //     if (prompt.includes(key)) return aiPrompts[key];
+
+    // }
+
+    if (responses.length === 0) {
+        return "I don't understand that yet.";
+
+    };
+
+    return responses.join(" and, ");
+};
+
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function send(){
+    const user_input = document.getElementById("TextBox").value
+
+    const output = document.getElementById("answerP")
+        
+     answerP.textContent = "Thinking...";
+
+    const answer = giveAnswer(user_input);
+
+    await sleep(answer.length);
+
+    typewritter(output, answer, 10)
+    document.getElementById("TextBox").value = "";
+
+
+};
+
+    document.getElementById("SendButton").addEventListener("click", send);
+    document.getElementById("TextBox").addEventListener("keydown", (e) => {
+        if (e.key == "Enter") send();
+});
+
+
+document.getElementById("themebutton").onclick = function(){
+    if (document.body.style.backgroundColor == "rgb(38, 38, 38)"){
+        document.body.style.backgroundColor = "hsl(0, 0%, 85%)"
+        document.body.style.color = "black"
+        document.getElementById("themebutton").backgroundColor = "black"
+    }
+    else{
+      document.body.style.backgroundColor = "rgb(38, 38, 38)"
+        document.body.style.color = "white"
+        document.getElementById("themebutton").backgroundColor = "white"
+
+    };
+};
+
+</script>
+
+
+
+</body>
+</html>

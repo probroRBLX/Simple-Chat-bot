@@ -1,0 +1,113 @@
+body{
+    background-color: hsl(0, 0%, 15%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    height: 100vh;
+    font-family: system-ui,Segoe UI,Roboto,Arial;
+    padding: 20px;
+    color: white;
+}
+
+h1{
+    position: fixed;
+    top: 30px;
+    font-size: 3em;
+
+}
+
+#answerP{
+
+    font-size: clamp(14px, 5vw, 25px);
+}
+
+#openbutton{
+    top: 590px;
+    font-size: 4rem;
+    border: 1px solid black;
+    border-radius: 20px;
+    color:white;
+    background-image: linear-gradient(rgb(49, 49, 49), rgb(87, 87, 87));
+    transition: all 0.2s;
+}
+
+#openbutton:hover{
+    font-size: 4.5rem;
+    box-shadow: 5px 3px 30px rgb(103, 103, 103);
+    background-image: linear-gradient(rgb(49, 49, 49), rgb(145, 145, 145));
+
+}
+
+#openbutton:active{
+    font-size: 3.5rem;
+    
+}
+
+#TextBox{
+    position: fixed;
+    top: 500px;
+    padding: 10px;
+    min-height: 50px;
+    width: 50em;
+    border: 2px solid #ddd;
+    background-color: hsl(0, 0%, 90%);
+    color: grey;
+    border-radius: 100px;
+    font-size: 1rem;
+    box-shadow: 1px 1px 30px ;
+    
+
+}
+
+#SendButton{
+    position: fixed;
+    top: 509px;
+    right: 358px;
+    height: 4.2em;
+    width: 4.2em;
+    border: none;
+    background-color: hsl(0, 0%, 85%);
+    border: 1px solid #ddd;
+    border-radius: 100px;
+
+
+
+}
+
+#themebutton{
+    position: fixed;
+    top: 10px;
+    right: 25px;
+    height: 4.2em;
+    width: 4.2em;
+    border: none;
+    background-color: hsl(0, 0%, 85%);
+    border: 1px solid #ddd;
+    border-radius: 100px;
+    transition: all 0.2s;
+}
+
+#themebutton:hover{
+    font-size: 1rem;
+
+}
+
+#themebutton:active{
+    font-size: 0.7rem;
+
+}
+
+#aiP{
+    font-size: 2rem;
+}
+
+h2{
+    position: fixed;
+    top: 200px;
+    font-size: 3rem;
+}
+
+#SendButton:hover{
+    background-color: hsl(0, 0%, 80%);
+}
